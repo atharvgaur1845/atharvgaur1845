@@ -1,0 +1,27 @@
+---
+id: gemma4-agent
+kind: achievement
+status: published
+shelf: achievements
+span: M
+order: 4
+year: "2026"
+venue: "Kaggle · Google DeepMind"
+title: "Gemma 4 Developer Agent"
+chips: ["KAGGLE", "BRONZE MEDAL"]
+finding: "One flat agent on a hard tool-call budget beat every richer design. Sub-agents scored about half on the hidden repos, and a fine-tune that won locally did not transfer."
+outcome: "Bronze medal · 522nd of 7,142 teams"
+evidence:
+  - { claim: "522nd of 7,142 teams", ref: "A4.kaggle-final-rank" }
+  - { claim: "Bronze medal", ref: "A4.kaggle-medal" }
+  - { claim: "31B Gemma 4 QAT w4a16 model", ref: "A4.repo-claude-md" }
+  - { claim: "about 120 hidden tasks, 12-hour serial budget", ref: "A4.repo-claude-md" }
+  - { claim: "23 Sep to 3 Dec 2026", ref: "A4.kaggle-overview" }
+  - { claim: "sub-agent bundles 0.08 and 0.10 vs flat agent about 0.19", ref: "A4.log-exp-071" }
+  - { claim: "LoRA 16 and 15 of 51 locally vs 11.3; Kaggle 0.18 vs flat 0.17 to 0.22", ref: "A4.log-exp-078-080" }
+  - { claim: "36-turn cap", ref: "A4.log-exp-079" }
+palette: { bg: "#FBF1E8", tint: "#F4E0CC", accent: "#8A4B14", accent2: "#1D4ED8" }
+robot:
+  dwell: "A 31B open model, post-trained into a coding agent. Bronze, 522nd of 7,142 teams. Want the setup?"
+  click: "Each task passes or fails, run one after another inside 12 hours. Open it for how it was scored."
+---

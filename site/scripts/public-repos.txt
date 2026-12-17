@@ -1,6 +1,7 @@
 500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code
 7_OOP_Summer_2026_project
 A-Curated-List-of-ML-System-Design-Case-Studies
+actionproof-v2
 airlock_communication
 ANALYSIS-OF-SCORES
 anomaly_detection
@@ -11,8 +12,8 @@ audio_reactive_ascii_camera
 automated_lunar_traverse_planner
 BDH_based_system_for_long-form_narrative_consistency_evaluation
 bidbrain
-BossConsole
 boss-plugin-terminal-tab
+BossConsole
 Boundary_book
 ChronoSched
 cnn_on_img
@@ -32,12 +33,14 @@ linear_regression_form_scratch
 logistic_regression_with_softmax
 micromouse_ieee
 multi_temporal_jepa
-NeuralDebrisRemovalinStreakDetectionModels
 Neural-Network-for-FashionMNIST
+NeuralDebrisRemovalinStreakDetectionModels
 Paper-that-Made-AI
 quant_maths_practice
 resume_builder
 slam_based_navigation
+switch
+switchyard
 timeseries-fft-matching
 unsloth
 VAEGAN_and_VQGAN_for_CWRU

@@ -1,0 +1,27 @@
+---
+id: actionproof
+kind: achievement
+status: published
+shelf: achievements
+span: M
+order: 3
+year: "2026"
+venue: "Lexsi AI Hackathon"
+title: "ActionProof"
+chips: ["HACKATHON", "RANK 18"]
+finding: "A payment tool can say ok to a payment that never happened. A 3.35B agent trained to read the state back before it reports done."
+outcome: "Rank 18 · Lexsi AI Safety and Alignment Hackathon 2026, Track 3"
+evidence:
+  - { claim: "Rank 18, Track 3", ref: "A3.lexsi-certificate" }
+  - { claim: "3.35B Cohere agent", ref: "A3.repo-readme" }
+  - { claim: "verified completion 0.513 to 0.819", ref: "A3.repo-readme-p1" }
+  - { claim: "false completion 0.864 vs 0.121", ref: "A3.repo-readme-txn" }
+  - { claim: "721 of 721 cells, 731 problems", ref: "A3.repo-readme-theory" }
+  - { claim: "440 locked tasks", ref: "A3.repo-readme-txn" }
+  - { claim: "308 of 440 by a read-free double send", ref: "A3.repo-readme-limits" }
+  - { claim: "$200 in Hugging Face credits", ref: "A3.user-post" }
+palette: { bg: "#F1EEFB", tint: "#E3DDF7", accent: "#5B3FD0", accent2: "#B42318" }
+robot:
+  dwell: "The tool said ok. The payment never happened. This agent learned to check. Rank 18 at Lexsi. Curious?"
+  click: "Trusting the reply falsely completes 0.864 of tasks; the trained agent, 0.121. Open it for the limits."
+---

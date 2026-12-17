@@ -2,7 +2,7 @@
 // One simple, readable visual per poster card (spec: min text 12 px, ~150 to 210 px tall). Decorative: aria-hidden.
 interface Props { id: string }
 const { id } = Astro.props;
-const P: Record<string, string> = { 'reo2-floor': 'tr', 'cuhk-x': 'tc', lam: 'tl', bidbrain: 'tb', flashlob: 'tf', 'flow-game': 'tw', 'neural-debris': 'tn', 'bdh-narrative': 'td' };
+const P: Record<string, string> = { 'reo2-floor': 'tr', 'cuhk-x': 'tc', lam: 'tl', bidbrain: 'tb', flashlob: 'tf', 'flow-game': 'tw', 'neural-debris': 'tn', 'bdh-narrative': 'td', actionproof: 'ta', 'gemma4-agent': 'tg' };
 const p = P[id];
 const base = (q: string) => `.${q}-m{font:600 12px var(--font-mono);fill:var(--ink)}.${q}-b{font:700 12px var(--font-body);fill:var(--ink)}.${q}-mu{fill:var(--muted)}.${q}-a{fill:var(--c-accent)}.${q}-o{fill:var(--c-accent2)}.${q}-w{fill:#fff}.${q}-mid{text-anchor:middle}.${q}-ln{fill:none;stroke:var(--ink);stroke-width:1.5}.${q}-fl{fill:var(--c-tint);stroke:var(--ink);stroke-width:1.5}.${q}-bx{fill:#fff;stroke:var(--ink);stroke-width:1.5}`;
 const T = (cls: string) => `${p}-${cls}`;
@@ -136,6 +136,37 @@ V['bdh-narrative'] = {
 @keyframes ${p}-v{0%,40%{opacity:.25}50%,90%{opacity:1}100%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.${p}-c0,.${p}-c1,.${p}-c2{animation:none;fill:var(--c-tint)}.${p}-verdict{animation:none}}`,
 };
+// ---- ActionProof: the tool says ok; trusting it vs reading the state back
+V.actionproof = {
+  svg: `<rect class="${T('bx')}" x="4" y="40" width="64" height="30" rx="3"/><text class="${T('b')} ${T('mid')}" x="36" y="59">tool: ok</text>
+<path class="${T('ln')}" d="M68 55C86 55 84 22 102 22"/><path class="${T('ln')}" d="M68 55C86 55 84 88 102 88"/>
+<text class="${T('m')} ${T('mu')}" x="104" y="14">trust the reply</text>
+<rect class="${T('bx')} ${T('t')}" x="102" y="18" width="134" height="22" rx="3" style="stroke:var(--c-accent2)"/><text class="${T('m')} ${T('mid')} ${T('o')}" x="169" y="33">false done 0.864</text>
+<text class="${T('m')} ${T('mu')}" x="104" y="80">read it back</text>
+<rect class="${T('read')} ${T('a')}" x="102" y="84" width="134" height="22" rx="3"/><text class="${T('m')} ${T('mid')} ${T('w')}" x="169" y="99">false done 0.121</text>`,
+  css: `.${p}-t{animation:${p}-t 8s infinite}.${p}-read{opacity:.25;animation:${p}-r 8s infinite}
+@keyframes ${p}-t{0%,10%{fill:#fff}25%,90%{fill:var(--c-tint)}100%{fill:#fff}}
+@keyframes ${p}-r{0%,40%{opacity:.25}55%,92%{opacity:1}100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.${p}-t{animation:none;fill:var(--c-tint)}.${p}-read{animation:none;opacity:1}}`,
+};
+
+// ---- Gemma 4: where 522nd sits among 7,142 teams; shaded band is Kaggle's bronze zone (top 10%)
+const gx = 4 + (232 * 522) / 7142;
+V['gemma4-agent'] = {
+  svg: `<text class="${T('m')} ${T('mu')}" x="4" y="14">7,142 teams, best on the left</text>
+<rect class="${T('bx')}" x="4" y="40" width="232" height="22"/>
+<rect class="${T('fl')}" x="4" y="40" width="${(232 * 0.1).toFixed(1)}" height="22" style="fill:var(--c-tint)"/>
+<path class="${T('pin')}" d="M${gx.toFixed(1)} 30V72" style="stroke:var(--c-accent);stroke-width:2.5"/>
+<circle class="${T('pin')} ${T('a')}" cx="${gx.toFixed(1)}" cy="30" r="4"/>
+<text class="${T('b')} ${T('a')}" x="${(gx + 8).toFixed(1)}" y="34">522nd</text>
+<text class="${T('m')} ${T('mu')}" x="4" y="86">bronze zone, top 10%</text>
+<rect class="${T('medal')} ${T('a')}" x="156" y="92" width="80" height="24" rx="12"/><text class="${T('b')} ${T('mid')} ${T('w')}" x="196" y="108">bronze</text>`,
+  css: `.${p}-pin{animation:${p}-p 8s ease-out infinite}.${p}-medal{animation:${p}-m 8s infinite}
+@keyframes ${p}-p{0%{transform:translateX(200px);opacity:0}35%,100%{transform:none;opacity:1}}
+@keyframes ${p}-m{0%,40%{opacity:.2}55%,92%{opacity:1}100%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.${p}-pin,.${p}-medal{animation:none;transform:none;opacity:1}}`,
+};
+
 const v = V[id];
 ---
 {v && (
